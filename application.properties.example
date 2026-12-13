@@ -1,0 +1,3 @@
+# Copiez ce fichier vers src/main/resources/application.properties si vous souhaitez personnaliser l'URL.
+# La variable d'environnement DB_URL a priorité sur cette propriété.
+db.url=jdbc:sqlite:gestion_commandes.db

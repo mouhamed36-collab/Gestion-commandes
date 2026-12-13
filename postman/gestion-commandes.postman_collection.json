@@ -1,0 +1,57 @@
+{
+  "info": {
+    "name": "Gestion commandes - API CRUD",
+    "description": "Collection des 20 endpoints. Les créations répondent 201, les lectures et mises à jour 200, les suppressions 204. Remplacez les variables d'identifiants par les IDs retournés par l'API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Clients",
+      "item": [
+        { "name": "GET /api/clients - lister (200)", "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/clients", "description": "Attendu : HTTP 200 et un tableau de clients." } },
+        { "name": "GET /api/clients/{id} - lire (200)", "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/clients/{{clientId}}", "description": "Attendu : HTTP 200 et le client correspondant à clientId." } },
+        { "name": "POST /api/clients - créer (201)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"firstname\": \"Mouhamed\",\n  \"lastname\": \"Diop\",\n  \"email\": \"mouhamed@example.com\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/clients", "description": "Attendu : HTTP 201 et le client créé. L'email doit être unique." } },
+        { "name": "PUT /api/clients/{id} - modifier (200)", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"firstname\": \"Mouhamed Ali\",\n  \"lastname\": \"Diop\",\n  \"email\": \"mouhamed.ali@example.com\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/clients/{{clientId}}", "description": "Attendu : HTTP 200 et le client modifié." } },
+        { "name": "DELETE /api/clients/{id} - supprimer (204)", "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/clients/{{clientId}}", "description": "Attendu : HTTP 204 sans corps. Le client ne doit plus avoir de commandes." } }
+      ]
+    },
+    {
+      "name": "Produits",
+      "item": [
+        { "name": "GET /api/products - lister (200)", "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/products", "description": "Attendu : HTTP 200 et un tableau de produits." } },
+        { "name": "GET /api/products/{id} - lire (200)", "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/products/{{productId}}", "description": "Attendu : HTTP 200 et le produit correspondant à productId." } },
+        { "name": "POST /api/products - créer (201)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Clavier mécanique\",\n  \"price\": 45.90\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/products", "description": "Attendu : HTTP 201 et le produit créé." } },
+        { "name": "PUT /api/products/{id} - modifier (200)", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Clavier mécanique compact\",\n  \"price\": 49.90\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/products/{{productId}}", "description": "Attendu : HTTP 200 et le produit modifié." } },
+        { "name": "DELETE /api/products/{id} - supprimer (204)", "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/products/{{productId}}", "description": "Attendu : HTTP 204 sans corps. Le produit ne doit plus être référencé." } }
+      ]
+    },
+    {
+      "name": "Commandes",
+      "item": [
+        { "name": "GET /api/orders - lister (200)", "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/orders", "description": "Attendu : HTTP 200 et un tableau de commandes." } },
+        { "name": "GET /api/orders/{id} - lire (200)", "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/orders/{{orderId}}", "description": "Attendu : HTTP 200 avec les détails de cette commande." } },
+        { "name": "POST /api/orders - créer avec détails (201)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"orderDate\": \"2026-12-12\",\n  \"clientId\": {{clientId}},\n  \"details\": [\n    { \"productId\": {{productId}}, \"quantity\": 2 },\n    { \"productId\": {{secondProductId}}, \"quantity\": 3 }\n  ]\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/orders", "description": "Attendu : HTTP 201. Le serveur vérifie client/produits et calcule les totaux dans une transaction." } },
+        { "name": "PUT /api/orders/{id} - modifier (200)", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"orderDate\": \"2026-12-13\",\n  \"clientId\": {{clientId}}\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/orders/{{orderId}}", "description": "Attendu : HTTP 200. Cette route modifie la date et le client, pas les détails." } },
+        { "name": "DELETE /api/orders/{id} - supprimer (204)", "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/orders/{{orderId}}", "description": "Attendu : HTTP 204 sans corps ; les détails de la commande sont supprimés par cascade." } }
+      ]
+    },
+    {
+      "name": "Détails de commande",
+      "item": [
+        { "name": "GET /api/order-details - lister (200)", "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/order-details", "description": "Attendu : HTTP 200 et un tableau de détails." } },
+        { "name": "GET /api/order-details/{id} - lire (200)", "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/order-details/{{orderDetailId}}", "description": "Attendu : HTTP 200 et le détail correspondant." } },
+        { "name": "POST /api/order-details - ajouter (201)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"orderId\": {{orderId}},\n  \"productId\": {{productId}},\n  \"quantity\": 1\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/order-details", "description": "Attendu : HTTP 201. Le prix courant est copié et les totaux sont recalculés." } },
+        { "name": "PUT /api/order-details/{id} - modifier (200)", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"orderId\": {{orderId}},\n  \"productId\": {{productId}},\n  \"quantity\": 4\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/order-details/{{orderDetailId}}", "description": "Attendu : HTTP 200 et recalcul de la commande concernée." } },
+        { "name": "DELETE /api/order-details/{id} - supprimer (204)", "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/order-details/{{orderDetailId}}", "description": "Attendu : HTTP 204 sans corps et recalcul des totaux." } }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "clientId", "value": "1" },
+    { "key": "productId", "value": "1" },
+    { "key": "secondProductId", "value": "2" },
+    { "key": "orderId", "value": "1" },
+    { "key": "orderDetailId", "value": "1" }
+  ]
+}
